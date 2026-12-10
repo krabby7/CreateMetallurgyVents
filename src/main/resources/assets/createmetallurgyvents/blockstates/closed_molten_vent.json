@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createmetallurgyvents:block/closed_molten_vent"
+    }
+  }
+}
