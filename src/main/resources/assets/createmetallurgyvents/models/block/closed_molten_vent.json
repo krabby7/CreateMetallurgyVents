@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "createmetallurgyvents:block/closed_molten_vent"
-  }
-}

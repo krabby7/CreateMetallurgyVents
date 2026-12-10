@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createmetallurgyvents:block/molten_copper_vent"
+    }
+  }
+}

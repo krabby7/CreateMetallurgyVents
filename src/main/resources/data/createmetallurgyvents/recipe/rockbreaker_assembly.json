@@ -1,0 +1,66 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:rods/obdurium"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "chance": 120.0,
+      "id": "createmetallurgyvents:rockbreaker"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createmetallurgyvents:incomplete_rockbreaker"
+        },
+        {
+          "tag": "c:plates/obdurium"
+        }
+      ],
+      "results": [
+        {
+          "id": "createmetallurgyvents:incomplete_rockbreaker"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createmetallurgyvents:incomplete_rockbreaker"
+        },
+        {
+          "item": "minecraft:tnt"
+        }
+      ],
+      "results": [
+        {
+          "id": "createmetallurgyvents:incomplete_rockbreaker"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createmetallurgyvents:incomplete_rockbreaker"
+        },
+        {
+          "tag": "c:ingots/steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "createmetallurgyvents:incomplete_rockbreaker"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createmetallurgyvents:incomplete_rockbreaker"
+  }
+}

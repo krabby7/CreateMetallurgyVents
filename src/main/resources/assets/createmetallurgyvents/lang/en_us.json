@@ -1,6 +1,9 @@
 {
   "itemGroup.createmetallurgyvents.createmetallurgyvents_tab": "Create Metallurgy Vents",
-  "block.createmetallurgyvents.closed_molten_vent": "Closed Molten Vent",
-  "block.createmetallurgyvents.molten_vent": "Molten Vent"
+  "block.createmetallurgyvents.closed_molten_copper_vent": "Closed Molten Copper Vent",
+  "block.createmetallurgyvents.molten_copper_vent": "Molten Copper Vent",
+  "item.createmetallurgyvents.rockbreaker": "Rockbreaker",
+  "item.createmetallurgyvents.incomplete_rockbreaker": "Incomplete Rockbreaker",
+  "item.createmetallurgyvents.obdurium_rod": "Obdurium Rod"
 
 }

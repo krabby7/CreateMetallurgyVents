@@ -25,9 +25,11 @@ public class ModCreativeModeTabs {
 
     static {
         CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "createmetallurgyvents");
-        CREATEMETALLURGYVENTS_TAB = CREATIVE_MODE_TABS.register("createmetallurgyvents_tab", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.ancientcrops.ancientcrops_tab")).icon(() -> new ItemStack((ItemLike) Items.COPPER_INGOT)).displayItems((pParameters, pOutput) -> {
-            pOutput.accept(ModBlocks.CLOSED_MOLTEN_VENT);
-            pOutput.accept(ModBlocks.MOLTEN_VENT);
+        CREATEMETALLURGYVENTS_TAB = CREATIVE_MODE_TABS.register("createmetallurgyvents_tab", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.createmetallurgyvents.createmetallurgyvents_tab")).icon(() -> new ItemStack((ItemLike) Items.COPPER_INGOT)).displayItems((pParameters, pOutput) -> {
+            pOutput.accept(ModItems.ROCKBREAKER);
+            pOutput.accept(ModItems.OBDURIUM_ROD);
+            pOutput.accept(ModBlocks.CLOSED_MOLTEN_COPPER_VENT);
+            pOutput.accept(ModBlocks.MOLTEN_COPPER_VENT);
 
         }).build());
     }
