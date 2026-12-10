@@ -1,6 +1,7 @@
 package net.krabby7.createmetallurgyvents.block;
 
 import net.krabby7.createmetallurgyvents.block.custom.MoltenCopperVentBlock;
+import net.krabby7.createmetallurgyvents.block.custom.MoltenIronVentBlock;
 import net.krabby7.createmetallurgyvents.item.ModItems;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -17,6 +18,8 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("createmetallurgyvents");
     public static final DeferredBlock<Block> CLOSED_MOLTEN_COPPER_VENT;
     public static final DeferredBlock<Block> MOLTEN_COPPER_VENT;
+    public static final DeferredBlock<Block> CLOSED_MOLTEN_IRON_VENT;
+    public static final DeferredBlock<Block> MOLTEN_IRON_VENT;
 
 
     public ModBlocks() {
@@ -37,8 +40,12 @@ public class ModBlocks {
     }
 
     static {
-    CLOSED_MOLTEN_COPPER_VENT = registerBlock("closed_molten_copper_vent", () -> new Block(Properties.of().strength(50.0F, 1200.0F)));
+        CLOSED_MOLTEN_COPPER_VENT = registerBlock("closed_molten_copper_vent", () -> new Block(Properties.of().strength(50.0F, 1200.0F)));
         MOLTEN_COPPER_VENT = registerBlock("molten_copper_vent",
                 () -> new MoltenCopperVentBlock(BlockBehaviour.Properties.of().strength(50f, 1200f).requiresCorrectToolForDrops().lightLevel(p_50755_ -> 9).noOcclusion()));
+
+        CLOSED_MOLTEN_IRON_VENT = registerBlock("closed_molten_iron_vent", () -> new Block(Properties.of().strength(50.0F, 1200.0F)));
+        MOLTEN_IRON_VENT = registerBlock("molten_iron_vent",
+                () -> new MoltenIronVentBlock(BlockBehaviour.Properties.of().strength(50f, 1200f).requiresCorrectToolForDrops().lightLevel(p_50755_ -> 9).noOcclusion()));
     }
 }

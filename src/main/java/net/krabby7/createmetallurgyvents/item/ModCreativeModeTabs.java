@@ -30,6 +30,8 @@ public class ModCreativeModeTabs {
             pOutput.accept(ModItems.OBDURIUM_ROD);
             pOutput.accept(ModBlocks.CLOSED_MOLTEN_COPPER_VENT);
             pOutput.accept(ModBlocks.MOLTEN_COPPER_VENT);
+            pOutput.accept(ModBlocks.CLOSED_MOLTEN_IRON_VENT);
+            pOutput.accept(ModBlocks.MOLTEN_IRON_VENT);
 
         }).build());
     }

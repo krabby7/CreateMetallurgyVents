@@ -33,8 +33,17 @@ public class RockbreakerItem extends Item {
         Level level = pContext.getLevel();
 
         if(!level.isClientSide()) {
+            //Open molten copper vent
             if(level.getBlockState(pContext.getClickedPos()).is(ModBlocks.CLOSED_MOLTEN_COPPER_VENT.get())) {
                 level.setBlock(pContext.getClickedPos(), ModBlocks.MOLTEN_COPPER_VENT.get().defaultBlockState(), 11);
+                level.addParticle(ParticleTypes.EXPLOSION, pContext.getClickedPos().getX(), pContext.getClickedPos().getY(), pContext.getClickedPos().getZ(), 1.0, 0.0, 0.0);
+                pContext.getItemInHand().hurtAndBreak(1, ((ServerLevel) level), ((ServerPlayer) pContext.getPlayer()),
+                        item -> Objects.requireNonNull(pContext.getPlayer()).onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
+            }
+
+            //Open molten iron vent
+            if(level.getBlockState(pContext.getClickedPos()).is(ModBlocks.CLOSED_MOLTEN_IRON_VENT.get())) {
+                level.setBlock(pContext.getClickedPos(), ModBlocks.MOLTEN_IRON_VENT.get().defaultBlockState(), 11);
                 level.addParticle(ParticleTypes.EXPLOSION, pContext.getClickedPos().getX(), pContext.getClickedPos().getY(), pContext.getClickedPos().getZ(), 1.0, 0.0, 0.0);
                 pContext.getItemInHand().hurtAndBreak(1, ((ServerLevel) level), ((ServerPlayer) pContext.getPlayer()),
                         item -> Objects.requireNonNull(pContext.getPlayer()).onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
