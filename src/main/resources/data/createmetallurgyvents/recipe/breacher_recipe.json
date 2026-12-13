@@ -1,0 +1,27 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "c:ingots/tungsten"
+    },
+    "R": {
+      "tag": "c:rods/obdurium"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "TPT",
+    " R ",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "createmetallurgyvents:breacher"
+  },
+  "show_notification": false
+}

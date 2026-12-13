@@ -4,8 +4,16 @@ import net.krabby7.createmetallurgyvents.block.entity.ModBlockEntities;
 import net.krabby7.createmetallurgyvents.block.entity.custom.CopperMoltenVentBlockEntity;
 import net.krabby7.createmetallurgyvents.block.entity.custom.IronMoltenVentBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BubbleColumnBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -29,21 +37,6 @@ public class MoltenIronVentBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
-//    @Override
-//    protected ItemInteractionResult useItemOn(ItemStack pStack, BlockState pState, Level pLevel, BlockPos pPos,
-//                                              Player pPlayer, InteractionHand pHand, BlockHitResult pHitResult) {
-//        if (!pLevel.isClientSide()) {
-//            BlockEntity entity = pLevel.getBlockEntity(pPos);
-//            if(entity instanceof TankBlockEntity tankBlockEntity) {
-//                pPlayer.openMenu(new SimpleMenuProvider(tankBlockEntity, Component.literal("Tank")), pPos);
-//            } else {
-//                throw new IllegalStateException("Our Container provider is missing!");
-//            }
-//        }
-//
-//        return ItemInteractionResult.sidedSuccess(pLevel.isClientSide());
-//    }
-
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
@@ -59,5 +52,29 @@ public class MoltenIronVentBlock extends BaseEntityBlock {
 
         return createTickerHelper(pBlockEntityType, ModBlockEntities.IRON_VENT_BE.get(),
                 ((level, blockPos, blockState, moltenVentBlockEntity) -> moltenVentBlockEntity.tick(level, blockPos, blockState)));
+    }
+
+    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+        if (!entity.isSteppingCarefully() && entity instanceof LivingEntity) {
+            entity.hurt(level.damageSources().hotFloor(), 1.0F);
+        }
+
+        super.stepOn(level, pos, state, entity);
+    }
+
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        BubbleColumnBlock.updateColumn(level, pos.above(), state);
+    }
+
+    protected BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
+        if (facing == Direction.UP && facingState.is(Blocks.WATER)) {
+            level.scheduleTick(currentPos, this, 20);
+        }
+
+        return super.updateShape(state, facing, facingState, level, currentPos, facingPos);
+    }
+
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
+        level.scheduleTick(pos, this, 20);
     }
 }

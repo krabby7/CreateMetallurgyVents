@@ -1,0 +1,63 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/obdurium"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "chance": 120.0,
+      "id": "createmetallurgyvents:breacher_charge"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "createmetallurgyvents:incomplete_breacher_charge"
+        }
+      ],
+      "results": [
+        {
+          "id": "createmetallurgyvents:incomplete_breacher_charge"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createmetallurgyvents:incomplete_breacher_charge"
+        },
+        {
+          "item": "minecraft:gunpowder"
+        }
+      ],
+      "results": [
+        {
+          "id": "createmetallurgyvents:incomplete_breacher_charge"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createmetallurgyvents:incomplete_breacher_charge"
+        },
+        {
+          "tag": "c:wires"
+        }
+      ],
+      "results": [
+        {
+          "id": "createmetallurgyvents:incomplete_breacher_charge"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createmetallurgyvents:incomplete_breacher_charge"
+  }
+}

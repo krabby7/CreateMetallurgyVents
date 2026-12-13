@@ -1,6 +1,9 @@
 package net.krabby7.createmetallurgyvents.block.entity.custom;
+import com.simibubi.create.AllBlockEntityTypes;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.foundation.fluid.FluidHelper;
 import fr.lucreeper74.createmetallurgy.registries.CMFluids;
+import net.krabby7.createmetallurgyvents.block.entity.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -13,6 +16,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -22,9 +27,12 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.level.material.Fluid;
 
 public class MoltenVentBlockEntity extends BlockEntity{
+
     int count = 0;
     Fluid metal = CMFluids.MOLTEN_SLAG.get();
     int ingotRatePerMin = 20;
+    protected IFluidHandler fluidCapability;
+
     public final ItemStackHandler itemHandler = new ItemStackHandler(1) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -53,10 +61,10 @@ public class MoltenVentBlockEntity extends BlockEntity{
 //                }
 //            }
 
-            @Override
-            public boolean isFluidValid(FluidStack stack) {
-                return true;
-            }
+//            @Override
+//            public boolean isFluidValid(FluidStack stack) {
+//                return stack.is(metal);
+//            }
         };
     }
 
@@ -84,14 +92,14 @@ public class MoltenVentBlockEntity extends BlockEntity{
             this.makeFluid(getMetalType(), (ingotRatePerMin * 90) / 60);
         }
 
-        this.pushFluidToAboveNeighbour();
+//        this.pushFluidToAboveNeighbour();
     }
 
-    private void pushFluidToAboveNeighbour() {
-        FluidUtil.getFluidHandler(level, worldPosition.above(), null).ifPresent(iFluidHandler -> {
-            FluidUtil.tryFluidTransfer(iFluidHandler, this.FLUID_TANK, Integer.MAX_VALUE, true);
-        });
-    }
+//    private void pushFluidToAboveNeighbour() {
+//        FluidUtil.getFluidHandler(level, worldPosition.above(), null).ifPresent(iFluidHandler -> {
+//            FluidUtil.tryFluidTransfer(iFluidHandler, this.FLUID_TANK, Integer.MAX_VALUE, true);
+//        });
+//    }
 
     //Fills Vent with the desired fluid with the desired amount
     protected void makeFluid(Fluid fluid, int amount){
@@ -139,5 +147,9 @@ public class MoltenVentBlockEntity extends BlockEntity{
     @Override
     public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider pRegistries) {
         super.onDataPacket(net, pkt, pRegistries);
+    }
+
+    public FluidTank getFLUID_TANK() {
+        return FLUID_TANK;
     }
 }

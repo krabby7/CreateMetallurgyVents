@@ -1,0 +1,105 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "incomplete_breacher_charge",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "createmetallurgyvents:item/breacher_full",
+		"particle": "createmetallurgyvents:item/breacher_charge_face"
+	},
+	"elements": [
+		{
+			"from": [5, 2, 7],
+			"to": [11, 4, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 2, 7]},
+			"faces": {
+				"north": {"uv": [6, 0.5, 7.5, 1], "texture": "#0"},
+				"east": {"uv": [5.5, 0.5, 6, 1], "texture": "#0"},
+				"south": {"uv": [8, 0.5, 9.5, 1], "texture": "#0"},
+				"west": {"uv": [7.5, 0.5, 8, 1], "texture": "#0"},
+				"up": {"uv": [7.5, 0.5, 6, 0], "texture": "#0"},
+				"down": {"uv": [9, 0, 7.5, 0.5], "texture": "#0"}
+			}
+		},
+		{
+			"from": [5, 0, 6],
+			"to": [11, 6, 7],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 2, 5]},
+			"faces": {
+				"north": {"uv": [5.25, 3.25, 6.75, 4.75], "texture": "#0"},
+				"east": {"uv": [5, 3.25, 5.25, 4.75], "texture": "#0"},
+				"south": {"uv": [7, 3.25, 8.5, 4.75], "texture": "#0"},
+				"west": {"uv": [6.75, 3.25, 7, 4.75], "texture": "#0"},
+				"up": {"uv": [6.75, 3.25, 5.25, 3], "texture": "#0"},
+				"down": {"uv": [8.25, 3, 6.75, 3.25], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7, 4, 7],
+			"to": [9, 6, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 4, 7]},
+			"faces": {
+				"north": {"uv": [6, 1.5, 6.5, 2], "texture": "#0"},
+				"east": {"uv": [5.5, 1.5, 6, 2], "texture": "#0"},
+				"south": {"uv": [7, 1.5, 7.5, 2], "texture": "#0"},
+				"west": {"uv": [6.5, 1.5, 7, 2], "texture": "#0"},
+				"up": {"uv": [6.5, 1.5, 6, 1], "texture": "#0"},
+				"down": {"uv": [7, 1, 6.5, 1.5], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7, 0, 7],
+			"to": [9, 2, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 7]},
+			"faces": {
+				"north": {"uv": [6, 2.5, 6.5, 3], "texture": "#0"},
+				"east": {"uv": [5.5, 2.5, 6, 3], "texture": "#0"},
+				"south": {"uv": [7, 2.5, 7.5, 3], "texture": "#0"},
+				"west": {"uv": [6.5, 2.5, 7, 3], "texture": "#0"},
+				"up": {"uv": [6.5, 2.5, 6, 2], "texture": "#0"},
+				"down": {"uv": [7, 2, 6.5, 2.5], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"translation": [0, 3, 0]
+		},
+		"thirdperson_lefthand": {
+			"translation": [0, 2.75, 0]
+		},
+		"firstperson_righthand": {
+			"translation": [0, 6, 0]
+		},
+		"firstperson_lefthand": {
+			"translation": [0, 6, 0]
+		},
+		"ground": {
+			"translation": [0, 4, 0]
+		},
+		"gui": {
+			"rotation": [-155.39, -31.26, -138.52],
+			"translation": [2.75, 4.5, 0]
+		},
+		"head": {
+			"translation": [0, 14.25, 0]
+		},
+		"fixed": {
+			"rotation": [0, 90, 0],
+			"translation": [0, 5, 0]
+		},
+		"on_shelf": {
+			"rotation": [0, -90, 0],
+			"translation": [0, 3, 0]
+		}
+	},
+	"groups": [
+		{
+			"name": "explosive_charge",
+			"origin": [7, 24, 3],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3]
+		}
+	]
+}

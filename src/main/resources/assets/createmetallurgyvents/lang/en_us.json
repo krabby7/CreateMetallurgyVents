@@ -9,6 +9,10 @@
 
   "item.createmetallurgyvents.rockbreaker": "Rockbreaker",
   "item.createmetallurgyvents.incomplete_rockbreaker": "Incomplete Rockbreaker",
-  "item.createmetallurgyvents.obdurium_rod": "Obdurium Rod"
+  "item.createmetallurgyvents.obdurium_rod": "Obdurium Rod",
+
+  "item.createmetallurgyvents.breacher": "Breacher",
+  "item.createmetallurgyvents.breacher_charge": "Breacher Charge",
+  "item.createmetallurgyvents.incomplete_breacher_charge": "Incomplete Breacher Charge"
 
 }
